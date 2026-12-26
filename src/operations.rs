@@ -137,7 +137,7 @@ fn generate_license() {
     let name = helpers::get_name();
     let year: String = helpers::get_year();
 
-    let _output = match license::write_license_file(&license_content.body, &name, &year) {
+    match license::write_license_file(&license_content.body, &name, &year) {
         Ok(_) => println!(
             "{}",
             Style::new()
@@ -156,9 +156,8 @@ fn generate_license() {
                     .italic()
                     .apply_to(&error_message)
             );
-            return;
         }
-    };
+    }
 }
 
 fn exit_prompt() {

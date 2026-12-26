@@ -7,16 +7,10 @@ use std::{fs, io, process::Command};
 pub struct License {
     pub key: String,
     pub name: String,
-    pub spdx_id: String,
-    pub url: String,
-    pub node_id: String,
 }
 
 #[derive(Deserialize, Debug)]
 pub struct LicenseContent {
-    pub key: String,
-    pub name: String,
-    pub url: String,
     pub body: String,
 }
 #[tokio::main]
@@ -56,7 +50,7 @@ pub fn get_git_user_name() -> Option<String> {
         .ok()?;
     let result: Option<String> = match output.status.success() {
         true => Option::from(String::from_utf8_lossy(&output.stdout).to_string()),
-        false => Option::from(None),
+        false => None,
     };
     result
 }
@@ -64,15 +58,15 @@ pub fn get_git_user_name() -> Option<String> {
 pub fn write_license_file(content: &str, name: &str, year: &str) -> Result<(), io::Error> {
     let mut body = content.to_string();
     body = body
-        .replace("<name of author>", &name)
-        .replace("<year>", &year)
-        .replace("[yyyy]", &year)
-        .replace("[name of copyright owner]", &name)
-        .replace("[ yyyy ]", &year)
-        .replace("[ name ]", &name)
-        .replace("[name]", &name)
-        .replace("[year]", &year)
-        .replace("[fullname]", &name);
+        .replace("<name of author>", name)
+        .replace("<year>", year)
+        .replace("[yyyy]", year)
+        .replace("[name of copyright owner]", name)
+        .replace("[ yyyy ]", year)
+        .replace("[ name ]", name)
+        .replace("[name]", name)
+        .replace("[year]", year)
+        .replace("[fullname]", name);
 
     let path = "./LICENSE";
     let output = match fs::metadata(path).is_ok() {

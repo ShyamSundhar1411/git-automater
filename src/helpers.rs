@@ -55,9 +55,9 @@ pub fn get_year() -> String {
 }
 
 pub fn validate_remote_url(input_url: &str) -> Result<(), &'static str> {
-    if input_url.starts_with("https://") && input_url.ends_with(".git") {
-        Ok(())
-    } else if input_url.starts_with("git@") && input_url.ends_with(".git") {
+    if (input_url.starts_with("https://") || input_url.starts_with("git@"))
+        && input_url.ends_with(".git")
+    {
         Ok(())
     } else {
         Err("Please enter a valid Git remote URL (https or ssh)")

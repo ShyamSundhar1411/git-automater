@@ -1,6 +1,6 @@
 use crate::helpers;
 use dialoguer::{theme::ColorfulTheme, FuzzySelect, Input};
-use std::{collections::HashMap, process::Command};
+use std::{collections::HashMap, fmt, process::Command};
 pub struct Commit {
     description: String,
     commit_type: String,
@@ -24,14 +24,17 @@ impl Commit {
             file_name: file_name.map(String::from),
         }
     }
-    pub fn to_string(&self) -> String {
+}
+
+impl fmt::Display for Commit {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let mut commit_message = String::new();
-        commit_message.push_str(&format!("{}", self.commit_type));
+        commit_message.push_str(&self.commit_type);
         if let Some(ref file_name) = &self.file_name {
             if !file_name.is_empty() {
-                commit_message.push_str("(");
+                commit_message.push('(');
                 commit_message.push_str(file_name);
-                commit_message.push_str(")");
+                commit_message.push(')');
             }
         };
         commit_message.push_str(&format!(": {}", self.description));
@@ -45,7 +48,7 @@ impl Commit {
             commit_message.push_str(footer);
         }
 
-        commit_message
+        write!(f, "{commit_message}")
     }
 }
 pub fn add_files() {

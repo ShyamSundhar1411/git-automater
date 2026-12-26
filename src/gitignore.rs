@@ -1,5 +1,4 @@
 use dialoguer::{console::Style, theme::ColorfulTheme, Input};
-use reqwest;
 use std::{fs, io};
 
 #[tokio::main]
@@ -44,7 +43,7 @@ pub fn generate_gitignore() {
             return;
         }
     };
-    let _output = match write_gitignore_file(&content) {
+    match write_gitignore_file(&content) {
         Ok(_) => println!(
             "{}",
             Style::new()
@@ -63,7 +62,6 @@ pub fn generate_gitignore() {
                     .italic()
                     .apply_to(&error_message)
             );
-            return;
         }
-    };
+    }
 }

@@ -34,7 +34,7 @@ pub fn checkout_branch() {
     let selected_branch = &branch_list[branch_option];
     let output = Command::new("git")
         .arg("checkout")
-        .arg(&selected_branch)
+        .arg(selected_branch)
         .output()
         .expect("Failed to checkout branch");
     helpers::status_printer(&output);
@@ -68,7 +68,7 @@ pub fn delete_branch() {
     let output = Command::new("git")
         .arg("branch")
         .arg("-D")
-        .arg(&selected_branch)
+        .arg(selected_branch)
         .output()
         .expect("Failed to delete branch");
     helpers::status_printer(&output);
@@ -85,7 +85,7 @@ pub fn merge_branch() {
     let selected_branch = &branch_list[branch_options];
     let output = Command::new("git")
         .arg("merge")
-        .arg(&selected_branch)
+        .arg(selected_branch)
         .output()
         .expect("Faield to merge branch");
     helpers::status_printer(&output);
@@ -101,7 +101,7 @@ pub fn pull_branch() {
     let remote = &remote_list[remote_selection];
     let output = Command::new("git")
         .arg("pull")
-        .arg(&remote)
+        .arg(remote)
         .output()
         .expect("Failed to pull changes");
     helpers::status_printer(&output);
