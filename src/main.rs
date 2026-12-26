@@ -1,12 +1,12 @@
-mod operations;
+mod branches;
+mod commits;
+mod gitignore;
 mod helpers;
 mod license;
-mod commits;
-mod branches;
+mod operations;
 mod remote;
-mod gitignore;
 fn main() {
-    loop{
+    loop {
         operations::prompt();
     }
 }
