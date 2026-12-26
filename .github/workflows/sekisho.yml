@@ -1,0 +1,19 @@
+name: sekisho
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sekisho-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sekisho:
+    uses: ShyamSundhar1411/sekisho/.github/workflows/ci.yml@360ec8c9be094da7bf95ed2868caaf89d584a4b4 # v1.0.0
+    permissions:
+      contents: read
